@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Martin Wechuli Msebe | Supply Chain Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --primary: #0f172a; /* Midnight Blue */
+            --accent: #3b82f6;  /* Modern Blue */
+            --whatsapp: #25d366;
+            --light: #f8fafc;
+            --text: #1e293b;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body { background-color: var(--light); color: var(--text); line-height: 1.7; scroll-behavior: smooth; }
+
+        /* Elegant Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); 
+            padding: 1.2rem 8%; display: flex; justify-content: space-between;
+            align-items: center; position: fixed; width: 100%; top: 0; z-index: 1000; 
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        nav .logo { font-weight: 700; font-size: 1.4rem; color: var(--primary); letter-spacing: -1px; }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 30px; }
+        nav ul li a { text-decoration: none; color: var(--text); font-weight: 500; font-size: 0.9rem; transition: 0.3s; }
+        nav ul li a:hover { color: var(--accent); }
+
+        /* Stunning Hero Section */
+        header {
+            height: 100vh; background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(59, 130, 246, 0.4)), 
+            url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; align-items: center; justify-content: center; text-align: center; color: white; padding: 0 20px;
+        }
+        .hero-content { animation: fadeInUp 1s ease-out; }
+        .hero-content h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.1; margin-bottom: 15px; }
+        .hero-content p { font-size: 1.2rem; margin-bottom: 35px; opacity: 0.9; font-weight: 300; letter-spacing: 1px; }
+        
+        .btn-group { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            padding: 14px 35px; border-radius: 50px; text-decoration: none; font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: inline-flex; align-items: center; gap: 10px; border: none; font-size: 0.9rem;
+        }
+        .btn-primary { background: var(--accent); color: white; box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3); }
+        .btn-outline { border: 2px solid white; color: white; background: transparent; }
+        .btn-whatsapp { background: var(--whatsapp); color: white; box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2); }
+        .btn:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
+
+        /* Visual Layout Elements */
+        section { padding: 100px 10% 60px; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.2rem; color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+        .section-title div { width: 60px; height: 5px; background: var(--accent); margin: 15px auto; border-radius: 10px; }
+
+        /* Card Modifications */
+        .card {
+            background: white; padding: 40px; margin-bottom: 30px; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03); transition: 0.3s; position: relative; overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .card:hover { transform: scale(1.02); box-shadow: 0 20px 40px rgba(0,0,0,0.06); }
+        .card h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.4rem; }
+        .date { color: var(--accent); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 15px; display: block; }
+
+        /* Skills Grid Enhancements */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; }
+        .skill-item {
+            background: white; padding: 35px 20px; text-align: center; border-radius: 20px;
+            transition: 0.4s; border: 1px solid rgba(0,0,0,0.02);
+        }
+        .skill-item:hover { background: var(--accent); color: white; transform: translateY(-10px); }
+        .skill-item i { font-size: 2.5rem; color: var(--accent); margin-bottom: 15px; transition: 0.3s; }
+        .skill-item:hover i { color: white; }
+
+        /* Updated Footer */
+        footer { background: var(--primary); color: white; padding: 80px 10% 30px; border-radius: 50px 50px 0 0; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 50px; text-align: left; }
+        .footer-grid h3 { font-size: 1.5rem; margin-bottom: 25px; color: var(--accent); }
+        .contact-link { color: rgba(255,255,255,0.8); text-decoration: none; transition: 0.3s; display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+        .contact-link:hover { color: white; transform: translateX(10px); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); margin-top: 60px; padding-top: 30px; font-size: 0.8rem; opacity: 0.6; }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 1rem 5%; }
+            nav ul { display: none; }
+            section { padding: 80px 5% 40px; }
+            .hero-content h1 { font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">M.MSEBE</div>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="hero-content">
+            <p>SUPPLY CHAIN PROFESSIONAL</p>
+            <h1>Martin Wechuli Msebe</h1>
+            <div class="btn-group">
+                <a href="Martin_Msebe_CV.pdf" download class="btn btn-primary">
+                    <i class="fas fa-file-download"></i> Download CV
+                </a>
+                <a href="tel:+254746208986" class="btn btn-outline">
+                    <i class="fas fa-phone-alt"></i> Call Me
+                </a>
+                <a href="https://wa.me/254746208986" target="_blank" class="btn btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> WhatsApp Chat
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="section-title">
+            <h2>Career Objective</h2>
+            <div></div>
+        </div>
+        <p style="text-align: center; max-width: 900px; margin: 0 auto; font-size: 1.15rem; color: #64748b; font-weight: 300;">
+            A dedicated and results-oriented graduate in <strong>Purchasing and Supply Chain Management</strong>. 
+            Focused on applying expertise in procurement, supplier management, and logistics to drive organizational efficiency 
+            and sustainable growth.
+        </p>
+    </section>
+
+    <section id="experience" style="background: #f1f5f9;">
+        <div class="section-title">
+            <h2>Professional Journey</h2>
+            <div></div>
+        </div>
+
+        <div class="card">
+            <span class="date">Current | Since 2025</span>
+            <h3>Operations & Marketing Specialist</h3>
+            <p style="color: var(--accent); margin-bottom: 15px; font-weight: 600;">Doma Sports House</p>
+            <p><strong>Direct Line:</strong> <a href="tel:+254723007155" style="color: var(--text); text-decoration: none;">0723 007 155</a></p>
+            <ul style="margin-top: 15px; padding-left: 20px; color: #475569;">
+                <li>Orchestrating supply chains for games and sports equipment.</li>
+                <li>Strategic supplier management and procurement lifecycle oversight.</li>
+                <li>Digital marketing and comprehensive invoicing systems.</li>
+                <li>High-level computer literacy for operational optimization.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <span class="date">Sept 2024 - Dec 2024</span>
+            <h3>Supply Chain Attaché</h3>
+            <p style="color: var(--accent); margin-bottom: 15px; font-weight: 600;">Kenya Meteorological Department</p>
+            <p><strong>Supervisor:</strong> Amos Odero (Supply Chain Officer)</p>
+            <ul style="margin-top: 15px; padding-left: 20px; color: #475569;">
+                <li>Supplier prequalification and performance appraisal.</li>
+                <li>Tendering support and inventory management.</li>
+                <li>Store operations and asset verification protocols.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="section-title">
+            <h2>Expertise</h2>
+            <div></div>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-item"><i class="fas fa-users-gear"></i><p>Teamwork & Collaboration</p></div>
+            <div class="skill-item"><i class="fas fa-chart-line"></i><p>Negotiation & Strategy</p></div>
+            <div class="skill-item"><i class="fas fa-brain"></i><p>Complex Problem Solving</p></div>
+            <div class="skill-item"><i class="fas fa-comments"></i><p>Communication Skills</p></div>
+            <div class="skill-item"><i class="fas fa-boxes-packing"></i><p>Inventory Control</p></div>
+            <div class="skill-item"><i class="fas fa-display"></i><p>Computer Literacy</p></div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="section-title">
+            <h2>Education</h2>
+            <div></div>
+        </div>
+        <div class="card" style="border-right: 4px solid var(--accent);">
+            <span class="date">2022 - 2025</span>
+            <h3>Bachelor of Purchasing and Supply Chain Management</h3>
+            <p>Dedan Kimathi University of Technology</p>
+            <p><strong>Second Class Honors (Upper Division)</strong></p>
+            <p style="opacity: 0.7; font-size: 0.8rem; margin-top: 10px;">Minor: Critical Thinking and Communication Skills</p>
+        </div>
+        <div class="card" style="opacity: 0.8;">
+            <span class="date">2016 - 2021</span>
+            <h3>KCSE Certification (B-)</h3>
+            <p>Mabuusi Secondary School | 58 Points</p>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div>
+                <h3>Connect</h3>
+                <a href="tel:+254746208986" class="contact-link">
+                    <i class="fas fa-phone"></i> 0746 208 986
+                </a>
+                <a href="https://wa.me/254746208986" target="_blank" class="contact-link">
+                    <i class="fab fa-whatsapp"></i> Chat via WhatsApp
+                </a>
+                <a href="mailto:munyefu22@gmail.com" class="contact-link">
+                    <i class="fas fa-envelope"></i> munyefu22@gmail.com
+                </a>
+                <p class="contact-link"><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+            </div>
+            <div>
+                <h3>Professional Referees</h3>
+                <div style="margin-bottom: 15px;">
+                    <p><strong>Zakary Njoroge</strong><br><small>Lecturer</small></p>
+                    <a href="tel:+254727724115" class="contact-link" style="font-size: 0.8rem;">0727724115</a>
+                </div>
+                <div>
+                    <p><strong>Amos Odero</strong><br><small>Supply Chain Officer, KMD</small></p>
+                    <a href="tel:+254723285403" class="contact-link" style="font-size: 0.8rem;">0723285403</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Martin Wechuli Msebe. Designed for Professional Impact.
+        </div>
+    </footer>
+
+</body>
+</html>
